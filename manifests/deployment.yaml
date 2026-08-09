@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: novabank-app
+  labels:
+    app: novabank-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: novabank-app
+  template:
+    metadata:
+      labels:
+        app: novabank-app
+    spec:
+      containers:
+        - name: novabank-app
+          image: nginx:1.25
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
